@@ -1,0 +1,107 @@
+/* ============================================================
+   工具类 & 响应式辅助
+   ============================================================ */
+
+/* ---------- 全局可访问性 ---------- */
+*:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+::selection {
+  background: rgba(0, 255, 136, 0.35);
+  color: #fff;
+}
+
+/* 尊重「减少动效」偏好 */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------- 文本省略 ---------- */
+.line-clamp-1,
+.line-clamp-2,
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.line-clamp-1 {
+  -webkit-line-clamp: 1;
+  line-clamp: 1;
+}
+.line-clamp-2 {
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+.line-clamp-3 {
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+}
+
+/* ---------- 滚动隐藏（横滑场景） ---------- */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* ---------- 响应式仅显示 ---------- */
+.only-mobile {
+  display: initial;
+}
+.only-desktop {
+  display: none;
+}
+@media (min-width: 1024px) {
+  .only-mobile {
+    display: none;
+  }
+  .only-desktop {
+    display: initial;
+  }
+}
+
+/* ---------- 阴影变体（与 Tailwind boxShadow 共存的语义快捷类） ---------- */
+.shadow-card {
+  box-shadow: var(--shadow-md);
+}
+.shadow-card-hover {
+  box-shadow: var(--shadow-lg);
+}
+
+/* ---------- 渐变文字工具 ---------- */
+.text-gradient-cyan {
+  background-image: linear-gradient(135deg, #33e0ff 0%, #00ff88 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ---------- Print 样式简化 ---------- */
+@media print {
+  .glass,
+  .glass-strong,
+  .card {
+    background: #fff !important;
+    color: #000 !important;
+    border-color: #ddd !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+  }
+  .btn,
+  nav,
+  .navbar {
+    display: none !important;
+  }
+}

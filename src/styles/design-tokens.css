@@ -1,0 +1,149 @@
+/* ============================================================
+   设计 Tokens：颜色 / 字体 / 间距 / 圆角 / 阴影 / 过渡 / 断点
+   所有 token 通过 CSS 自定义属性暴露，统一管理。
+   ============================================================ */
+:root {
+  /* ---- 配色：基础色阶 ---- */
+  --color-ink-950: #05070d;
+  --color-ink-900: #0a0e1a;
+  --color-ink-800: #0f1424;
+  --color-ink-700: #161c30;
+  --color-ink-600: #1f2740;
+
+  --color-neon-400: #3bff9d;
+  --color-neon-500: #00ff88;
+  --color-neon-600: #00d774;
+
+  --color-cyan-400: #33e0ff;
+  --color-cyan-500: #00d4ff;
+  --color-cyan-600: #00a8d6;
+
+  --color-rose-400: #ff6b8a;
+  --color-rose-500: #ef4769;
+  --color-amber-400: #ffc94f;
+
+  /* ---- 语义化色：背景 / 前景 / 边框 / 主辅 ---- */
+  --bg-page: var(--color-ink-950);
+  --bg-elevated: rgba(255, 255, 255, 0.04);
+  --bg-overlay: rgba(0, 0, 0, 0.55);
+
+  --fg-default: rgba(255, 255, 255, 0.92);
+  --fg-muted: rgba(255, 255, 255, 0.62);
+  --fg-subtle: rgba(255, 255, 255, 0.42);
+  --fg-disabled: rgba(255, 255, 255, 0.22);
+
+  --border-default: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.14);
+  --border-focus: var(--color-neon-500);
+
+  --brand: var(--color-neon-500);
+  --brand-strong: var(--color-neon-400);
+  --accent: var(--color-cyan-500);
+
+  /* 别名（兼容旧用法） */
+  --neon: var(--color-neon-500);
+  --cyan: var(--color-cyan-500);
+
+  /* ---- 字体 ---- */
+  --font-sans: 'Inter', 'PingFang SC', 'Microsoft YaHei', system-ui,
+    -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* 字号阶 */
+  --font-size-xs: 0.75rem; /* 12 */
+  --font-size-sm: 0.875rem; /* 14 */
+  --font-size-base: 1rem; /* 16 */
+  --font-size-lg: 1.125rem; /* 18 */
+  --font-size-xl: 1.25rem; /* 20 */
+  --font-size-2xl: 1.5rem; /* 24 */
+  --font-size-3xl: 1.875rem; /* 30 */
+  --font-size-4xl: 2.25rem; /* 36 */
+  --font-size-5xl: 3rem; /* 48 */
+  --font-size-6xl: 3.75rem; /* 60 */
+  --font-size-7xl: 4.5rem; /* 72 */
+
+  /* 行高 */
+  --leading-tight: 1.15;
+  --leading-snug: 1.3;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.7;
+
+  /* 字重 */
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --weight-extrabold: 800;
+
+  /* ---- 间距阶（与 Tailwind 4 倍数对齐）---- */
+  --space-0: 0;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+  --space-32: 8rem;
+
+  /* 容器内边距（响应式） */
+  --container-px: 1.25rem;
+
+  /* ---- 圆角 ---- */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+  --radius-2xl: 28px;
+  --radius-full: 9999px;
+
+  /* ---- 阴影 ---- */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 18px 40px rgba(0, 0, 0, 0.45);
+  --shadow-glow: 0 0 24px rgba(0, 255, 136, 0.45);
+  --shadow-glow-cyan: 0 0 24px rgba(0, 212, 255, 0.45);
+  --shadow-glow-strong: 0 0 60px rgba(0, 255, 136, 0.55);
+  --shadow-inset-1: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+
+  /* ---- 过渡 ---- */
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+  --duration-slow: 350ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* ---- 断点（仅作 JS 读取参考；CSS 实际使用 @media）---- */
+  --bp-xs: 480px;
+  --bp-sm: 640px;
+  --bp-md: 768px;
+  --bp-lg: 1024px;
+  --bp-xl: 1280px;
+  --bp-2xl: 1536px;
+
+  /* ---- Z-index 层级 ---- */
+  --z-base: 1;
+  --z-elevated: 10;
+  --z-sticky: 20;
+  --z-overlay: 30;
+  --z-modal: 40;
+  --z-toast: 50;
+}
+
+/* 响应式调整容器内边距 */
+@media (min-width: 640px) {
+  :root {
+    --container-px: 2rem;
+  }
+}
+@media (min-width: 1024px) {
+  :root {
+    --container-px: 2.5rem;
+  }
+}
